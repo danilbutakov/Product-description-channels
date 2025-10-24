@@ -1,0 +1,32 @@
+{
+    "name": "custom/product-description-channels",
+    "description": "Shopware 6 plugin for managing product descriptions by sales channels and languages",
+    "type": "shopware-platform-plugin",
+    "license": "MIT",
+    "version": "1.0.0",
+    "authors": [
+        {
+            "name": "Developer",
+            "email": "developer@example.com"
+        }
+    ],
+    "require": {
+        "shopware/core": "~6.4.0|~6.5.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Custom\\ProductDescriptionChannels\\": "src/"
+        }
+    },
+    "extra": {
+        "shopware-plugin-class": "Custom\\ProductDescriptionChannels\\ProductDescriptionChannels",
+        "label": {
+            "de-DE": "Produktbeschreibungen nach Kanälen",
+            "en-GB": "Product Descriptions by Channels"
+        },
+        "description": {
+            "de-DE": "Ermöglicht die Verwaltung von Produktbeschreibungen nach Verkaufskanälen und Sprachen",
+            "en-GB": "Allows managing product descriptions by sales channels and languages"
+        }
+    }
+}

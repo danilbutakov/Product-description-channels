@@ -1,0 +1,22 @@
+{# Шаблон для отображения описания товара с поддержкой каналов продаж #}
+{% sw_extends "@Storefront/storefront/page/product-detail/description.html.twig" %}
+
+{% block page_product_detail_description_content_text %}
+    {% set salesChannelId = context.salesChannel.id %}
+    {% set languageId = context.languageId %}
+    {% set customFieldName = 'custom_product_description_' ~ salesChannelId ~ '_' ~ languageId %}
+    
+    {# 
+        Приоритет отображения описания:
+        1. Кастомное описание из расширений продукта (установленное через ProductPageSubscriber)
+        2. Кастомное описание из пользовательских полей (прямой доступ к custom fields)
+        3. Стандартное описание товара (fallback на родительский шаблон)
+    #}
+    {% if page.product.extensions.customDescription %}
+        {{ page.product.extensions.customDescription|raw }}
+    {% elseif page.product.customFields[customFieldName] %}
+        {{ page.product.customFields[customFieldName]|raw }}
+    {% else %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}
